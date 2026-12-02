@@ -2,38 +2,38 @@
 
 import { useEffect, useState } from "react";
 
-type ConfettiTipo = (typeof import("react-confetti"))["default"];
+type ConfettiType = (typeof import("react-confetti"))["default"];
 
 export default function ConfettiBurst() {
-  const [Confetti, setConfetti] = useState<ConfettiTipo | null>(null);
+  const [Confetti, setConfetti] = useState<ConfettiType | null>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const atualizar = () =>
+    const update = () =>
       setSize({ width: window.innerWidth, height: window.innerHeight });
-    atualizar();
-    window.addEventListener("resize", atualizar);
+    update();
+    window.addEventListener("resize", update);
 
-    let ativo = true;
+    let active = true;
     const timer = window.setTimeout(() => {
       import("react-confetti").then((mod) => {
-        if (ativo) setConfetti(() => mod.default);
+        if (active) setConfetti(() => mod.default);
       });
     }, 300);
 
     return () => {
-      ativo = false;
+      active = false;
       window.clearTimeout(timer);
-      window.removeEventListener("resize", atualizar);
+      window.removeEventListener("resize", update);
     };
   }, []);
 
   if (!Confetti || size.width === 0) return null;
 
   return (
-    <div aria-hidden className="confete">
+    <div aria-hidden className="confetti">
       <Confetti
         width={size.width}
         height={size.height}
