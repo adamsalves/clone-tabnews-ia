@@ -19,13 +19,13 @@ h1 {
   text-transform: uppercase;
 }
 
-.frase {
+.phrase {
   margin: 0 0 2rem;
   font-size: 1.25rem;
   line-height: 1.5;
 }
 
-.contagem {
+.count {
   margin: 0 0 1rem;
   font-size: 1.5rem;
 }
@@ -34,7 +34,7 @@ a {
   color: inherit;
 }
 
-.confete {
+.confetti {
   position: fixed;
   inset: 0;
   pointer-events: none;
