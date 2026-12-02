@@ -7,7 +7,7 @@ import eslintConfigPrettier from "eslint-config-prettier/flat";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTypescript,
-  // Desliga as regras de formatação que conflitam com o Prettier.
+  // Turns off the formatting rules that conflict with Prettier.
   eslintConfigPrettier,
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);

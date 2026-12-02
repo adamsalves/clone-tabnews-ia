@@ -1,18 +1,19 @@
 # AGENTS.md
 
-App Next.js (App Router) + React 19, TypeScript, deploy contínuo na Vercel.
+Next.js app (App Router) + React 19, TypeScript, continuous deployment on Vercel.
 
-## Comandos
+## Commands
 
-- `npm run dev` — dev server em http://localhost:3000
-- `npm run lint` — ESLint 9 com flat config nativa do `eslint-config-next@16.2.12` (`npm run lint:fix` aplica o autofix).
-- `npm run format` — Prettier 3 sobre o repo inteiro, em defaults (sem `.prettierrc`); `format:check` valida. `eslint-config-prettier` evita conflito com o lint.
-- `npm run build` — roda typecheck + prerender estático; **lint + build são a verificação padrão antes de qualquer push**.
+- `npm run dev` — dev server on http://localhost:3000
+- `npm run lint` — ESLint 9 with the native flat config from `eslint-config-next@16.2.12` (`npm run lint:fix` applies autofixes).
+- `npm run format` — Prettier 3 over the whole repo, using defaults (no `.prettierrc`); `format:check` validates. `eslint-config-prettier` keeps it conflict-free with lint.
+- `npm run build` — runs typecheck + static prerendering; **lint + build are the standard verification before any push**.
 
-## Convenções
+## Conventions
 
-- `next` com versão pinada exata no `package.json` — atualizar é decisão deliberada, não efeito colateral de `npm install`.
-- Turbopack é o bundler padrão no Next 16; os scripts não usam (nem precisam de) flags.
-- Preferir server components — manter zero JavaScript de cliente enquanto o requisito permitir.
-- Estilos em CSS puro em `app/globals.css` (sem Tailwind).
-- `next-env.d.ts` é gitignored e regenerado a cada dev/build; `tsconfig.json` é auto-patchado pelo Next (`jsx`, `include`) — é normal esses arquivos mudarem no primeiro build de um clone novo.
+- `next` is pinned to an exact version in `package.json` — upgrades are deliberate decisions, not `npm install` side effects.
+- Turbopack is the default bundler on Next 16; the scripts use (and need) no flags.
+- Prefer server components — keep zero client-side JavaScript while the requirements allow it.
+- Styles are plain CSS in `app/globals.css` (no Tailwind).
+- `next-env.d.ts` is gitignored and regenerated on every dev/build; `tsconfig.json` is auto-patched by Next (`jsx`, `include`) — expect these files to change on the first build of a fresh clone.
+- **Naming language rule:** code identifiers, file names, comments and commit messages are English; user-facing copy (titles, phrases, visible text) stays in pt-BR.
