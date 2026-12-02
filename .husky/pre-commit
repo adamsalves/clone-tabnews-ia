@@ -1,2 +1,2 @@
-# npx está quebrado nesta máquina (wrapper rtk bagunça a versão) — bin local direto
+# npx is broken on this machine (the rtk wrapper mangles versions) — direct local bin
 ./node_modules/.bin/lint-staged
