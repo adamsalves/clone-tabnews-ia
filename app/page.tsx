@@ -36,7 +36,7 @@ export default function UnderConstruction() {
   return (
     <main>
       <ConfettiBurst />
-      <h1>Em construção</h1>
+      <h1>Fora do ar</h1>
       <p className="phrase">{phrase}</p>
       <Suspense fallback={<p className="count">carregando contagem…</p>}>
         <ContentCount />
