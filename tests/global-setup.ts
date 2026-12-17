@@ -1,10 +1,12 @@
 import { spawn, type ChildProcess } from "node:child_process";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import type { TestProject } from "vitest/node";
 
 declare module "vitest" {
   export interface ProvidedContext {
     baseUrl: string;
+    databaseUrl: string;
   }
 }
 
@@ -24,7 +26,25 @@ function onceExited(child: ChildProcess): Promise<void> {
   });
 }
 
+// `next start` does not load .env.development (production mode), so the
+// global setup loads it and hands the connection string to tests via inject.
+function loadDevelopmentEnv(): string {
+  const envFile = path.resolve(".env.development");
+  if (existsSync(envFile)) {
+    // Never overrides variables already present in the environment.
+    process.loadEnvFile(envFile);
+  }
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl) {
+    throw new Error(
+      "DATABASE_URL is not set: copy .env.development.example to .env.development and run `npm run db:up`.",
+    );
+  }
+  return databaseUrl;
+}
+
 export async function setup(project: TestProject) {
+  project.provide("databaseUrl", loadDevelopmentEnv());
   const nextBin = path.resolve("node_modules/next/dist/bin/next");
   const child = spawn(
     process.execPath,
