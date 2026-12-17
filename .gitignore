@@ -17,6 +17,7 @@ npm-debug.log*
 
 # env files
 .env*
+!.env.development.example
 
 # typescript
 *.tsbuildinfo

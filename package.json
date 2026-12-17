@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "test": "next build && vitest run",
+    "db:up": "docker compose -f docker-compose.development.yml up -d --wait",
+    "db:down": "docker compose -f docker-compose.development.yml down",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "format": "prettier --write .",
@@ -24,14 +26,17 @@
   },
   "dependencies": {
     "next": "16.2.12",
+    "pg": "^8.23.1",
     "react": "^19.2.0",
     "react-confetti": "^6.4.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/eslint-plugin": "^1.5.4",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.2.12",
     "eslint-config-prettier": "10.1.9",
