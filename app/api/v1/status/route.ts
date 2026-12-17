@@ -23,8 +23,7 @@ export async function GET() {
   return NextResponse.json({
     updated_at: updatedAt,
     database: {
-      // CI EXPERIMENT: this route reports the wrong database version on purpose.
-      version: versionResult.rows[0].server_version.replace(/^19/, "21"),
+      version: versionResult.rows[0].server_version,
       max_connections: Number(maxConnectionsResult.rows[0].max_connections),
       opened_connections: openedConnectionsResult.rows[0].opened_connections,
     },
