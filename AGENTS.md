@@ -15,6 +15,7 @@ Next.js app (App Router) + React 19, TypeScript, continuous deployment on Vercel
 
 - PostgreSQL 19.0 runs in Docker via `docker-compose.development.yml`: `npm run db:up` starts it and waits for the healthcheck, `npm run db:down` stops it. Data persists in the `clone_tabnews_ia_pgdata` volume.
 - Credentials live in `.env.development` (gitignored); `.env.development.example` is the committed template. The app and tests read `DATABASE_URL` from it.
+- `DATABASE_URL` (e.g. a Neon URL registered on Vercel) wins over the `POSTGRES_*` variables; `sslmode` in the URL is honored natively by pg — `DATABASE_SSL=true` downgrades it to `sslmode=no-verify`, `DATABASE_SSL=false` to `disable`.
 - `npm run dev` loads `.env.development` automatically; `next start` (used by the E2E tests) does not — `tests/global-setup.ts` loads the file itself before spawning the server.
 
 ## Testing
