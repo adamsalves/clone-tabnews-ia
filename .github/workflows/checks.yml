@@ -52,6 +52,23 @@ jobs:
   test:
     name: Testes E2E
     runs-on: ubuntu-latest
+    # The E2E suite hits a real database: boot one for the job.
+    services:
+      postgres:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: local_user
+          POSTGRES_PASSWORD: local_password
+          POSTGRES_DB: local_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U local_user -d local_db"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      DATABASE_URL: postgres://local_user:local_password@localhost:5432/local_db
     steps:
       - name: Checkout
         uses: actions/checkout@v7
