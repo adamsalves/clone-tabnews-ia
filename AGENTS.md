@@ -8,6 +8,18 @@ Next.js app (App Router) + React 19, TypeScript, continuous deployment on Vercel
 - `npm run lint` — ESLint 9 with the native flat config from `eslint-config-next@16.2.12` (`npm run lint:fix` applies autofixes).
 - `npm run format` — Prettier 3 over the whole repo, using defaults (no `.prettierrc`); `format:check` validates. `eslint-config-prettier` keeps it conflict-free with lint.
 - `npm run build` — runs typecheck + static prerendering; **lint + build are the standard verification before any push**.
+- `npm test` — full verification (`next build && vitest run`); requires the local database up (`npm run db:up`) because E2E tests hit the real server and database.
+- `npm run db:up` / `npm run db:down` — start/stop the local PostgreSQL container (see "Local database").
+
+## Local database
+
+- PostgreSQL 19.0 runs in Docker via `docker-compose.development.yml`: `npm run db:up` starts it and waits for the healthcheck, `npm run db:down` stops it. Data persists in the `clone_tabnews_ia_pgdata` volume.
+- Credentials live in `.env.development` (gitignored); `.env.development.example` is the committed template. The app and tests read `DATABASE_URL` from it.
+- `npm run dev` loads `.env.development` automatically; `next start` (used by the E2E tests) does not — `tests/global-setup.ts` loads the file itself before spawning the server.
+
+## Testing
+
+- **Every route needs an E2E test that accesses the real server and the real database** — no mocks. Tests live in `tests/` (mirroring `app/api/...`), boot the production server through the vitest global setup, call the route over HTTP, and cross-check route data against Postgres when it reads from the database.
 
 ## Conventions
 
