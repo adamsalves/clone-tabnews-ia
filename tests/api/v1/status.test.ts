@@ -43,3 +43,8 @@ test("POST /api/v1/status responde 405", async () => {
   const response = await fetch(`${baseUrl}/api/v1/status`, { method: "POST" });
   expect(response.status).toBe(405);
 });
+
+test("GET /api/v1/status responde sem nenhuma asserção", async () => {
+  const response = await fetch(`${baseUrl}/api/v1/status`);
+  await response.json();
+});
